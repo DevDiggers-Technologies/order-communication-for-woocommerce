@@ -23,6 +23,8 @@ This **[WooCommerce order communication plugin](https://devdiggers.com/product/w
 
 Customer messages stay with the order in your own database. There is no chat service to sign up for, no monthly fee and no widget loaded from another site. Want to see it first? [Try the live demo](https://demo.devdiggers.com/order-communication-for-woocommerce/).
 
+https://www.youtube.com/watch?v=Tuak5_ymQ0Y
+
 = Quick links =
 
 * [Free Plugin Live Demo](https://demo.devdiggers.com/order-communication-for-woocommerce/)
@@ -255,8 +257,9 @@ Two third party libraries used by the admin screens ship unmodified under the MI
 * Added: AI assistants (MCP). Ask Claude, ChatGPT, Cursor, VS Code or any MCP client who is waiting for an answer, what a customer asked on an order, or for an inbox overview, with a prompt that drafts replies for waiting customers (drafts only, nothing is sent).
 * Added: Optional AI tools to reply to a customer on an order and to close or reopen a conversation, the same as in the Inbox. They stay off until you turn on Allow changes.
 * Added: DevDiggers Plugins > AI & MCP page. Connect Claude, ChatGPT, Claude Code, Codex, Cursor, VS Code or any MCP client by signing in and clicking Allow in WordPress, with nothing to copy. Turn each plugin and each write tool on or off, try tools in the Try panel and check the activity log.
+* Added: A Search button in the plugin header (or press Ctrl/Cmd + K) that finds conversations, orders and settings from any plugin screen.
 * Improved: Dashboard cards show the previous period's figure and a short note under every number, and say "None in the previous period" instead of a misleading 100% change.
-* Improved: Updated the DevDiggers framework to 1.3.0. On edit screens the title bar with Save stays visible while you scroll on desktop.
+* Improved: Updated the DevDiggers framework to 1.3.1. On edit screens the title bar with Save stays visible while you scroll on desktop.
 * Fixed: Order message emails to customers and to the store were not being sent. They are sent again.
 * Fixed: Charts and pickers no longer break when a theme or plugin replaces the shared select2 script.
 
