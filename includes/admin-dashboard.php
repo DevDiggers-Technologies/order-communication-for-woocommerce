@@ -12,6 +12,9 @@ use DevDiggers\Framework\Includes\DDFW_Plugin_Dashboard;
 use DevDiggers\Framework\Includes\DDFW_Assets;
 use DevDiggers\Framework\Includes\DDFW_Layout;
 use DevDiggers\Framework\Includes\DDFW_SVG;
+use DevDiggers\Framework\Includes\DDFW_Search;
+use DDWCOrderCommunication\Helper\DDWCOC_Communication_Helper;
+use DDWCOrderCommunication\Helper\DDWCOC_Inbox_Helper;
 use DDWCOrderCommunication\Templates\Admin;
 
 defined( 'ABSPATH' ) || exit();
@@ -67,6 +70,12 @@ if ( ! class_exists( 'DDWCOC_Admin_Dashboard' ) ) {
 				'slug'                    => 'ddwcoc-dashboard',
 				'plugin_name'             => $plugin_name,
 				'upgrade_url'             => 'https://devdiggers.com/product/woocommerce-order-communication/',
+				'search'                  => [
+					'placeholder' => esc_html__( 'Search conversations, orders and settings', 'devdiggers-order-communication-for-woocommerce' ),
+					'index'       => [ $this, 'ddwcoc_search_index' ],
+					'callback'    => [ $this, 'ddwcoc_search_find' ],
+					'sources'     => [ 'orders' ],
+				],
 				'menus'                   => [
 					'dashboard'      => [
 						'label'    => esc_html__( 'Dashboard', 'devdiggers-order-communication-for-woocommerce' ),
@@ -152,6 +161,91 @@ if ( ! class_exists( 'DDWCOC_Admin_Dashboard' ) ) {
 			];
 
 			$this->dashboard = new DDFW_Plugin_Dashboard( $args );
+		}
+
+		/**
+		 * What the header search matches in the browser: the Inbox opened on conversations awaiting a reply or
+		 * on closed ones. Screens and settings come from the framework.
+		 *
+		 * @return array Items for the framework search.
+		 */
+		public function ddwcoc_search_index() {
+			if ( ! DDWCOC_Communication_Helper::ddwcoc_is_staff() ) {
+				return [];
+			}
+
+			$group = __( 'Screens', 'devdiggers-order-communication-for-woocommerce' );
+			$inbox = __( 'Inbox', 'devdiggers-order-communication-for-woocommerce' );
+
+			return [
+				[
+					'title'    => __( 'Conversations awaiting reply', 'devdiggers-order-communication-for-woocommerce' ),
+					'url'      => add_query_arg( 'status_filter', 'unread', DDWCOC_Communication_Helper::ddwcoc_get_inbox_url() ),
+					'group'    => $group,
+					'meta'     => $inbox,
+					'keywords' => __( 'unread new unanswered pending messages customers waiting', 'devdiggers-order-communication-for-woocommerce' ),
+					'kind'     => 'screen',
+				],
+				[
+					'title'    => __( 'Closed conversations', 'devdiggers-order-communication-for-woocommerce' ),
+					'url'      => add_query_arg( 'status_filter', 'closed', DDWCOC_Communication_Helper::ddwcoc_get_inbox_url() ),
+					'group'    => $group,
+					'meta'     => $inbox,
+					'keywords' => __( 'resolved finished archived', 'devdiggers-order-communication-for-woocommerce' ),
+					'kind'     => 'screen',
+				],
+			];
+		}
+
+		/**
+		 * Conversations for the header search, newest first: by order number, message text, or the name or email
+		 * of whoever wrote. Each opens in the Inbox.
+		 *
+		 * @param string $term What was typed.
+		 * @return array Groups for the framework search.
+		 */
+		public function ddwcoc_search_find( $term ) {
+			if ( ! DDWCOC_Communication_Helper::ddwcoc_is_staff() ) {
+				return [];
+			}
+
+			$digits = ltrim( $term, '#' );
+			$inbox  = new DDWCOC_Inbox_Helper( ctype_digit( $digits ) ? $digits : $term );
+			$items  = [];
+
+			foreach ( $inbox->ddwcoc_get_rows( '', DDFW_Search::LIMIT ) as $row ) {
+				$order = wc_get_order( $row->order_id );
+
+				if ( ! $order ) {
+					continue;
+				}
+
+				$last    = get_comment( $row->last_id );
+				$name    = $order->get_formatted_billing_full_name();
+				$items[] = [
+					/* translators: 1: order number, 2: customer name or email */
+					'title' => sprintf( __( '#%1$s %2$s', 'devdiggers-order-communication-for-woocommerce' ), $order->get_order_number(), $name ? $name : $order->get_billing_email() ),
+					'url'   => DDWCOC_Communication_Helper::ddwcoc_get_inbox_url( $row->order_id ),
+					'meta'  => implode(
+						' · ',
+						array_filter(
+							[
+								wc_get_order_status_name( $order->get_status() ),
+								/* translators: %d: unread messages */
+								$row->unread ? sprintf( _n( '%d new', '%d new', (int) $row->unread, 'devdiggers-order-communication-for-woocommerce' ), (int) $row->unread ) : '',
+								$last ? wp_trim_words( wp_strip_all_tags( $last->comment_content ), 8 ) : '',
+							]
+						)
+					),
+				];
+			}
+
+			return [
+				[
+					'label' => __( 'Conversations', 'devdiggers-order-communication-for-woocommerce' ),
+					'items' => $items,
+				],
+			];
 		}
 
 		/**

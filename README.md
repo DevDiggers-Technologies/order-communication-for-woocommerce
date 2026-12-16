@@ -11,6 +11,8 @@ Order chat for WooCommerce. Customers message you about an order from **My Accou
 | **WordPress.org listing** | [`readme.txt`](readme.txt) |
 | **Pro** | [devdiggers.com/product/woocommerce-order-communication](https://devdiggers.com/product/woocommerce-order-communication/) |
 
+[Watch the plugin video on YouTube](https://www.youtube.com/watch?v=Tuak5_ymQ0Y)
+
 ## Features
 
 - A private conversation on every WooCommerce order, in My Account and on the order edit screen
