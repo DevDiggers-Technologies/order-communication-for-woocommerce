@@ -4,7 +4,7 @@ Order chat for WooCommerce. Customers message you about an order from **My Accou
 
 | | |
 |---|---|
-| **Version** | 1.1.0 |
+| **Version** | 1.1.1 |
 | **Requires** | WordPress 6.9+, WooCommerce 9.0+, PHP 7.4+ |
 | **Tested up to** | WordPress 7.1, WooCommerce 11.2 |
 | **License** | GPLv3 or later |
@@ -105,6 +105,10 @@ php bin/test-free-boundary.php
 - [Support forum](https://wordpress.org/support/plugin/devdiggers-order-communication-for-woocommerce/)
 
 ## Changelog
+
+### 1.1.1
+
+- Fixed: With the Pro edition or another DevDiggers Pro plugin active, the site could stop with "Class DevDiggers_Notifications not found" or "Call to undefined function ddfw_register_plugin_for_updates()" when this plugin carried a newer DevDiggers framework than the Pro plugin. The Pro plugin's framework now always runs when one is active (DevDiggers framework 1.3.2).
 
 ### 1.1.0
 
