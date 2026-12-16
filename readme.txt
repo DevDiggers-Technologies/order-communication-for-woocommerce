@@ -5,11 +5,11 @@ Author: DevDiggers
 Author URI: https://devdiggers.com/
 Tags: order chat, order messages, customer messages, customer support, woocommerce chat
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 9.0
 WC tested up to: 11.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -253,6 +253,9 @@ Two third party libraries used by the admin screens ship unmodified under the MI
 
 == Changelog ==
 
+= 1.1.1 =
+* Fixed: With the Pro edition or another DevDiggers Pro plugin active, the site could stop with "Class DevDiggers_Notifications not found" or "Call to undefined function ddfw_register_plugin_for_updates()" when this plugin carried a newer DevDiggers framework than the Pro plugin. The Pro plugin's framework now always runs when one is active (DevDiggers framework 1.3.2).
+
 = 1.1.0 =
 * Added: AI assistants (MCP). Ask Claude, ChatGPT, Cursor, VS Code or any MCP client who is waiting for an answer, what a customer asked on an order, or for an inbox overview, with a prompt that drafts replies for waiting customers (drafts only, nothing is sent).
 * Added: Optional AI tools to reply to a customer on an order and to close or reopen a conversation, the same as in the Inbox. They stay off until you turn on Allow changes.
@@ -267,6 +270,9 @@ Two third party libraries used by the admin screens ship unmodified under the MI
 * First release.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Fixes a fatal error on sites that also run a DevDiggers Pro plugin. Recommended update.
 
 = 1.1.0 =
 Order message emails are sent again, plus AI assistants (MCP) and a clearer Dashboard. Recommended update.

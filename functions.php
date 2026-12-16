@@ -5,7 +5,7 @@
  * Plugin URI: https://devdiggers.com/product/woocommerce-order-communication/
  * Author: DevDiggers
  * Author URI: https://devdiggers.com/
- * Version: 1.1.0
+ * Version: 1.1.1
  * Text Domain: devdiggers-order-communication-for-woocommerce
  * Domain Path: /i18n
  * Requires at least: 6.9
